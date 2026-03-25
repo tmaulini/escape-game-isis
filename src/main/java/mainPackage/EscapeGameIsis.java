@@ -4,6 +4,8 @@
 
 package mainPackage;
 
+import ui.MainFrame;
+
 /**
  *
  * @author Thomas Maulini
@@ -11,6 +13,6 @@ package mainPackage;
 public class EscapeGameIsis {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        MainFrame frame = new MainFrame();
     }
 }
