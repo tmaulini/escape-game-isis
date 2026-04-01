@@ -37,4 +37,12 @@ public class LabelAndResponse extends JPanel {
         this.add(labelPrompt);
         this.add(textFieldResponse);   
     }
+    
+    public String getUserInput(){
+        return textFieldResponse.getText().trim();
+    }
+    
+    public void clear(){
+        textFieldResponse.setText("");
+    }
 }
