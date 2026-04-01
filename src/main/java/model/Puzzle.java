@@ -6,7 +6,7 @@ package model;
 
 /**
  *
- * @author Thomas Maulini
+ * @author Meriem Selmi
  */
 public class Puzzle {
     
