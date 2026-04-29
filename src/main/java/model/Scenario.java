@@ -1,13 +1,27 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
-/**
- *
- * @author Thomas Maulini
- */
+import java.util.HashMap;
+import java.util.Map;
+
 public class Scenario {
-    
+
+    public String title;
+    public String start;
+    public Map<String, Puzzle> puzzles;
+
+    public Scenario() {
+        this.puzzles = new HashMap<>();
+    }
+
+    public Puzzle getStartPuzzle() {
+        return puzzles.get(start);
+    }
+
+    public Puzzle getPuzzleById(String id) {
+        return puzzles.get(id);
+    }
+
+    public void addPuzzle(Puzzle puzzle) {
+        puzzles.put(puzzle.id, puzzle);
+    }
 }
