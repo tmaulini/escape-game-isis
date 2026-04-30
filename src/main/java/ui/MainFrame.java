@@ -94,6 +94,5 @@ public class MainFrame extends JFrame{
         }
         
         System.out.println("Lancement du jeu par " + pseudo);
-    }
-    
+    } 
 }
