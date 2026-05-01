@@ -4,45 +4,75 @@
  */
 package ui;
 
-import java.awt.Component;
 import java.awt.Font;
 import javax.swing.BoxLayout;
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import model.Puzzle;
 
 /**
  *
  * @author Thomas Maulini
  */
 public class LabelAndResponse extends JPanel {
-    private final String prompt;
+
     private JLabel labelPrompt;
-    private JTextField textFieldResponse;
-    
-    public LabelAndResponse(String prompt){
-        this.prompt=prompt;
+    private JPanel interactionPanel;
+    private GamePanel parent;
+
+    public LabelAndResponse(GamePanel p) {
+        this.parent = p;
         setup();
     }
 
     private void setup() {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        
-        labelPrompt = new JLabel(prompt);
-        labelPrompt.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        labelPrompt = new JLabel("Enigme", SwingConstants.CENTER);
         labelPrompt.setFont(new Font("Arial", Font.BOLD, 14)); // Changement de police pour Arial, gras et taille 14
-        
-        textFieldResponse = new JTextField(20);
-        
+
+        interactionPanel = new JPanel();
+
         this.add(labelPrompt);
-        this.add(textFieldResponse);   
+        this.add(interactionPanel);
     }
-    
-    public String getUserInput(){
-        return textFieldResponse.getText().trim();
-    }
-    
-    public void clear(){
-        textFieldResponse.setText("");
+
+    public void actualiser(Puzzle p) {
+        labelPrompt.setText(p.prompt);
+        interactionPanel.removeAll();
+
+        if ("qcm".equals(p.type)) {
+            for (String choix : p.choices) {
+                JButton b = new JButton(choix);
+                b.addActionListener((e) -> {
+                    parent.verfiReponse(choix);
+                });
+                interactionPanel.add(b);
+            }
+        } else if ("boolean".equals(p.type)) {
+            JButton vrai = new JButton("Vrai");
+            JButton faux = new JButton("Faux");
+            vrai.addActionListener((e) -> {
+                parent.verfiReponse("true");
+            });
+            faux.addActionListener((e) -> {
+                parent.verfiReponse("false");
+            });
+            interactionPanel.add(vrai);
+            interactionPanel.add(faux);
+        } else {
+            JTextField fieldAutre = new JTextField(15);
+            JButton btnValider = new JButton("Valider");
+            btnValider.addActionListener((e) -> {
+                parent.verfiReponse(fieldAutre.getText());
+            });
+            interactionPanel.add(fieldAutre);
+            interactionPanel.add(btnValider);
+        }
+        this.revalidate();
+        this.repaint();
     }
 }

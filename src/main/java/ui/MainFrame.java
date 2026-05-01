@@ -4,6 +4,7 @@
  */
 package ui;
 
+import engine.GameManager;
 import java.awt.GridLayout;
 import java.io.File;
 import javax.swing.JButton;
@@ -15,20 +16,22 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
- /**
+/**
  *
  * @author Thomas Maulini
  */
-public class MainFrame extends JFrame{
-    
+public class MainFrame extends JFrame {
+
+    private GameManager manager;
     private JLabel pseudoLabel;
     private JLabel selectScenariosLabel;
     private JTextField pseudoField;
     private JButton loadBtn;
     private JButton startBtn;
     private File currentScenarioDir;
-    
-    public MainFrame(){
+
+    public MainFrame() {
+        manager = new GameManager();
         super("Escape Game");
         this.setSize(500, 400);
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -40,45 +43,45 @@ public class MainFrame extends JFrame{
     private void setup() {
         // -- PSEUDO PANEL --
         JPanel pseudoPanel = new JPanel();
-        
+
         //CONTENU DU pseudoPanel
         pseudoLabel = new JLabel("Pseudo: ");
         pseudoField = new JTextField(15);
-        
+
         //AJOUTS
         pseudoPanel.add(pseudoLabel);
         pseudoPanel.add(pseudoField);
         this.add(pseudoPanel);
-        
+
         // -- SLECCTION SCENARIO --
         loadBtn = new JButton("Charger un scenario (.zip)");
         loadBtn.addActionListener(e -> selectScenario()); // Bouton cliqué => lance méthode selectScenario()
-        
+
         selectScenariosLabel = new JLabel("Aucun scenario sélectionné", SwingConstants.CENTER);
-        
+
         this.add(loadBtn);
         this.add(selectScenariosLabel);
-        
+
         // -- BOUTON DEMARRER --
         startBtn = new JButton("Démarrer la game");
         startBtn.addActionListener(e -> startGame());
-        
+
         this.add(startBtn);
     }
 
     private void selectScenario() {
         JFileChooser chooser = new JFileChooser();      // Fenêtre pour sélectionner le dossier
         chooser.setFileSelectionMode(JFileChooser.FILES_AND_DIRECTORIES);
-        if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION){
+        if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
             currentScenarioDir = chooser.getSelectedFile();
-            selectScenariosLabel.setText("Scénario:" + currentScenarioDir.getName());
+            selectScenariosLabel.setText("Scénario chargé: " + currentScenarioDir.getName());
         }
-        
+
     }
 
     private void startGame() {
         String pseudo = pseudoField.getText();
-        if (pseudo.isEmpty()){                          // Si pas de pseudo -> popup erreur
+        if (pseudo.isEmpty()) {                          // Si pas de pseudo -> popup erreur
             JOptionPane.showMessageDialog(this,
                     "Veuillez saisir un pseudo",
                     "Erreur",
@@ -92,7 +95,15 @@ public class MainFrame extends JFrame{
                     JOptionPane.ERROR_MESSAGE);
             return;
         }
-        
+
         System.out.println("Lancement du jeu par " + pseudo);
-    } 
+
+        manager.setPseudo(pseudo);
+        manager.chargerScenario(currentScenarioDir);
+
+        if (manager.getScenarioActuel() != null) {
+            GamePanel gameWindow = new GamePanel(manager);
+            gameWindow.setVisible(true);
+        }
+    }
 }
