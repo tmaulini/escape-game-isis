@@ -7,23 +7,17 @@ package model;
 import java.util.List;
 import java.util.Map;
 
+/**
+ *
+ * @author Safae Ahammad
+ */
 public class Puzzle {
 
-    public static final String TYPE_TEXT    = "text";
-    public static final String TYPE_QCM     = "qcm";
-    public static final String TYPE_BOOLEAN = "boolean";
+    private static final long serialVersionUID = 1L;
 
-    public static final String DEST_WIN  = "end_win";
-    public static final String DEST_LOSE = "end_loose";
-
-    public String id;
     public String type;
     public String prompt;
     public String image;
     public List<String> choices;
     public Map<String, String> routes;
-
-    public String resolve(String answer) {
-        return routes.getOrDefault(answer, routes.get("*"));
-    }
 }
