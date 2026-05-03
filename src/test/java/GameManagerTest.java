@@ -17,9 +17,9 @@ public class GameManagerTest {
     @Test
     public void testSetPseudo() {
         GameManager gm = new GameManager();
-        gm.setPseudo("Thomas");
+        gm.setPseudo("kk");
 
-        assertEquals("Thomas", gm.getPseudo());
+        assertEquals("kk", gm.getPseudo());
     }
 
     @Test
