@@ -68,8 +68,8 @@ public class LabelAndResponse extends JPanel {
                 interactionPanel.add(b);
             }
         } else if ("boolean".equals(p.type)) {
-            JButton vrai = new JButton("Vrai");
-            JButton faux = new JButton("Faux");
+            JButton vrai = new JButton("OUI");
+            JButton faux = new JButton("NON");
             vrai.addActionListener((e) -> {
                 parent.verifReponse("true");
             });

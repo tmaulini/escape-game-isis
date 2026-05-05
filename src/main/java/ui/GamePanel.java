@@ -50,7 +50,7 @@ public class GamePanel extends JFrame {
         JLabel labelTitre = new JLabel("  " + manager.getScenarioActuel().title);
         labelTitre.setFont(new Font("Courier New", Font.BOLD, 14));
         labelTitre.setForeground(Color.WHITE);
-        
+
         JButton btnAbandon = new JButton("ABANDONNER");
         btnAbandon.setFont(new Font("Courier New", Font.BOLD, 12));
         btnAbandon.setBackground(new Color(192, 57, 43));
@@ -116,7 +116,13 @@ public class GamePanel extends JFrame {
 
     public void verifReponse(String reponse) {
         Puzzle p = manager.getScenarioActuel().puzzles.get(idActuel);
-        String destination = p.routes.get(reponse.toLowerCase());
+
+        String cle = reponse;
+        if (p.type.equals("text")) {
+            cle = reponse.toLowerCase();
+        }
+
+        String destination = p.routes.get(cle);
         if (destination == null) {
             destination = p.routes.get("*");
         }
