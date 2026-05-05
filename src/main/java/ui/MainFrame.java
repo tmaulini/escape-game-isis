@@ -31,8 +31,8 @@ public class MainFrame extends JFrame {
     private File currentScenarioDir;
 
     public MainFrame() {
-        manager = new GameManager();
         super("Escape Game");
+        manager = new GameManager();
         this.setSize(500, 400);
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.setLayout(new GridLayout(4, 1));

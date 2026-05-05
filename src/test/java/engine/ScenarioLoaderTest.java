@@ -1,23 +1,30 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
-
-/**
- *
- * @author meriem selmi
+ * Click nbfs://nbhost/SystemFileSystem/Templates/UnitTests/JUnit5TestClass.java to edit this template
  */
 package engine;
 
 import model.Scenario;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ *
+ * @author Thomas Maulini
+ */
 public class ScenarioLoaderTest {
-
+    
+    public ScenarioLoaderTest() {
+    }
+    
     @Test
     public void testLireJsonFichierInexistant() {
         Scenario s = ScenarioLoader.lireJson("fichier_inexistant.json");
         assertNull(s);
     }
+    
 }

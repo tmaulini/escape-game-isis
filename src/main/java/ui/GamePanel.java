@@ -13,14 +13,13 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import model.Puzzle;
 import java.awt.Image;
-import model.Scenario;
 
 /**
  *
  * @author Thomas Maulini
  */
 public class GamePanel extends JFrame {
-
+    
     private JLabel imageLabel;
     private LabelAndResponse interaction;
     private GameManager manager;
@@ -46,7 +45,7 @@ public class GamePanel extends JFrame {
                     "Perdu ! L'hôpital abandonné vous a eu! ",
                     "PERDUUUUU",
                     JOptionPane.INFORMATION_MESSAGE);
-            return;
+            this.dispose();
         }
 
         if (id.equals("end_win")) {
@@ -54,6 +53,7 @@ public class GamePanel extends JFrame {
                     "Vous avez vaincu l'hôpital abandonné!!!!",
                     "BRAVOOOOO " + manager.getPseudo(),
                     JOptionPane.INFORMATION_MESSAGE);
+            this.dispose();
         }
 
         this.idActuel = id;
@@ -81,11 +81,11 @@ public class GamePanel extends JFrame {
         if (destination == null) {
             destination = p.routes.get("*");
         }
-
+        
         if (destination != null) {
             allerA(destination);
         } else {
-            JOptionPane.showMessageDialog(this, "Et non c'est la mauvaise réponse !!!");
+            System.out.println("Pas de destination valide!");
         }
     }
 }

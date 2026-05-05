@@ -15,7 +15,10 @@ public class Scenario implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
+    public String schemaVersion;
+    public String id;
     public String title;
+    public String author;
     public String start;
     public Map<String, Puzzle> puzzles;
 
