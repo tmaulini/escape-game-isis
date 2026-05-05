@@ -4,11 +4,15 @@
  */
 package ui;
 
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.Font;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import model.Puzzle;
@@ -19,7 +23,7 @@ import model.Puzzle;
  */
 public class LabelAndResponse extends JPanel {
 
-    private JLabel labelPrompt;
+    private JTextArea labelPrompt;
     private JPanel interactionPanel;
     private GamePanel parent;
 
@@ -30,13 +34,24 @@ public class LabelAndResponse extends JPanel {
 
     private void setup() {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-
-        labelPrompt = new JLabel("Enigme", SwingConstants.CENTER);
-        labelPrompt.setFont(new Font("Arial", Font.BOLD, 14)); // Changement de police pour Arial, gras et taille 14
-
+        
+        labelPrompt = new JTextArea();
+        labelPrompt.setFont(new Font("Courier New", Font.BOLD, 16));
+        labelPrompt.setForeground(Color.WHITE);
+        labelPrompt.setOpaque(false);           // fond transparent comme un label
+        labelPrompt.setEditable(false);         // lecture seule
+        labelPrompt.setFocusable(false);        // pas de focus clavier
+        labelPrompt.setLineWrap(true);          // retour à la ligne automatique
+        labelPrompt.setWrapStyleWord(true);     // coupe sur les mots entiers
+        labelPrompt.setAlignmentX(Component.CENTER_ALIGNMENT);
+        labelPrompt.setMaximumSize(new Dimension(800, Integer.MAX_VALUE));
+        
         interactionPanel = new JPanel();
+        interactionPanel.setOpaque(false);
+        interactionPanel.setMaximumSize(new Dimension(800, 100));
 
         this.add(labelPrompt);
+        
         this.add(interactionPanel);
     }
 
@@ -44,11 +59,11 @@ public class LabelAndResponse extends JPanel {
         labelPrompt.setText(p.prompt);
         interactionPanel.removeAll();
 
-        if ("qcm".equals(p.type)) {
+        if("qcm".equals(p.type)) {
             for (String choix : p.choices) {
                 JButton b = new JButton(choix);
                 b.addActionListener((e) -> {
-                    parent.verfiReponse(choix);
+                    parent.verifReponse(choix);
                 });
                 interactionPanel.add(b);
             }
@@ -56,10 +71,10 @@ public class LabelAndResponse extends JPanel {
             JButton vrai = new JButton("Vrai");
             JButton faux = new JButton("Faux");
             vrai.addActionListener((e) -> {
-                parent.verfiReponse("true");
+                parent.verifReponse("true");
             });
             faux.addActionListener((e) -> {
-                parent.verfiReponse("false");
+                parent.verifReponse("false");
             });
             interactionPanel.add(vrai);
             interactionPanel.add(faux);
@@ -67,7 +82,7 @@ public class LabelAndResponse extends JPanel {
             JTextField fieldAutre = new JTextField(15);
             JButton btnValider = new JButton("Valider");
             btnValider.addActionListener((e) -> {
-                parent.verfiReponse(fieldAutre.getText());
+                parent.verifReponse(fieldAutre.getText());
             });
             interactionPanel.add(fieldAutre);
             interactionPanel.add(btnValider);

@@ -13,10 +13,15 @@ public class GameManager {
     private Scenario scenarioActuel;
     private File dossierScenario;
 
-    public void chargerScenario(File dossier) {
+    public void chargerScenario(File dossier) throws Exception {
+        // Vérification fichier manifest.json
+        File manifest = new File(dossier, "manifest.json");
+        if (!manifest.exists()) {
+            throw new Exception("Erreur : Fichier 'manifest.json' manquant dans " + dossier.getName());
+        }
+
         this.dossierScenario = dossier;
-        String chemin = dossier.getAbsolutePath() + File.separator + "manifest.json";
-        this.scenarioActuel = ScenarioLoader.lireJson(chemin);
+        this.scenarioActuel = ScenarioLoader.lireJson(manifest.getAbsolutePath());
     }
 
     public void setPseudo(String pseudo) {

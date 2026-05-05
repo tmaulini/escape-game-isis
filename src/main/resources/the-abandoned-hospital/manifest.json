@@ -39,17 +39,18 @@
       "prompt": "",
       "image": "images/enigme4.png",
       "routes": {
-        "gants": "end_win",
+        "gants": "end_win",    
         "*": "end_loose"
       }
     },
     "p5" : {
-      "type": "text",
+      "type": "qcm",
       "prompt": "De quel couleur était la seringue présente dans la chambre ?",
       "image": "images/enigme5.png",
+      "choices": ["Verte","Bleue","Rouge"],
       "routes": {
-        "Vert": "p4",
-        "Bleu": "end_loose",
+        "Verte": "p4",
+        "Bleue": "end_loose",
         "Rouge": "end_loose"
       }
     },

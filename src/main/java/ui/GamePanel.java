@@ -6,6 +6,9 @@ package ui;
 
 import engine.GameManager;
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.Font;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -13,13 +16,15 @@ import javax.swing.JOptionPane;
 import javax.swing.SwingConstants;
 import model.Puzzle;
 import java.awt.Image;
+import javax.swing.JButton;
+import javax.swing.JPanel;
 
 /**
  *
  * @author Thomas Maulini
  */
 public class GamePanel extends JFrame {
-    
+
     private JLabel imageLabel;
     private LabelAndResponse interaction;
     private GameManager manager;
@@ -28,15 +33,48 @@ public class GamePanel extends JFrame {
     public GamePanel(GameManager manager) {
         super("Scénario : " + manager.getScenarioActuel().title);
         this.manager = manager;
-        this.imageLabel = new JLabel("", SwingConstants.CENTER);
-        this.interaction = new LabelAndResponse(this);
+        this.setSize(900, 700);
+        this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        this.getContentPane().setBackground(new Color(25, 25, 25));
+        this.setup();
+    }
 
+    private void setup() {
         this.setLayout(new BorderLayout());
+
+        // PANEL DU HAUT
+        JPanel topPanel = new JPanel();
+        topPanel.setLayout(new BorderLayout());
+        topPanel.setOpaque(false);
+
+        JLabel labelTitre = new JLabel("  " + manager.getScenarioActuel().title);
+        labelTitre.setFont(new Font("Courier New", Font.BOLD, 14));
+        labelTitre.setForeground(Color.WHITE);
+        
+        JButton btnAbandon = new JButton("ABANDONNER");
+        btnAbandon.setFont(new Font("Courier New", Font.BOLD, 12));
+        btnAbandon.setBackground(new Color(192, 57, 43));
+        btnAbandon.setForeground(Color.WHITE);
+        btnAbandon.setFocusPainted(false);
+
+        btnAbandon.addActionListener(e -> confirmerAbandon());
+
+        topPanel.add(labelTitre, BorderLayout.WEST);
+        topPanel.add(btnAbandon, BorderLayout.EAST);
+        this.add(topPanel, BorderLayout.NORTH);
+
+        // --- RESTE DE L'INTERFACE ---
+        this.imageLabel = new JLabel("", SwingConstants.CENTER);
+        this.imageLabel.setForeground(Color.WHITE);
+
+        this.interaction = new LabelAndResponse(this);
+        this.interaction.setOpaque(false);
+
         this.add(imageLabel, BorderLayout.CENTER);
         this.add(interaction, BorderLayout.SOUTH);
 
         allerA(manager.getScenarioActuel().start);
-        this.pack();
+        this.setLocationRelativeTo(null);
     }
 
     public void allerA(String id) {
@@ -64,28 +102,44 @@ public class GamePanel extends JFrame {
             java.io.File imgFile = new java.io.File(manager.getDossierScenario(), p.image);
             if (imgFile.exists()) {
                 imageLabel.setIcon(new ImageIcon(new ImageIcon(imgFile.getAbsolutePath())
-                        .getImage().getScaledInstance(450, 300, Image.SCALE_SMOOTH)));
+                        .getImage().getScaledInstance(850, 700, Image.SCALE_SMOOTH)));
             } else { // Si pas d'image trouvé pour l'énigme
                 System.out.println("Manque Image"); // Affichage console
 
                 imageLabel.setIcon(null); // Enlève la précédente image
                 imageLabel.setText("Image non trouvée : " + p.image); // Remplace l'image par du texte "Image non trouvée" avec la localisation de l'image
+                imageLabel.setForeground(Color.RED);
             }
             interaction.actualiser(p);
         }
     }
 
-    public void verfiReponse(String reponse) {
+    public void verifReponse(String reponse) {
         Puzzle p = manager.getScenarioActuel().puzzles.get(idActuel);
-        String destination = p.routes.get(reponse);
+        String destination = p.routes.get(reponse.toLowerCase());
         if (destination == null) {
             destination = p.routes.get("*");
         }
-        
+
         if (destination != null) {
             allerA(destination);
         } else {
             System.out.println("Pas de destination valide!");
+        }
+    }
+
+    private void confirmerAbandon() {
+        int reponse = JOptionPane.showConfirmDialog(
+                this,
+                "Êtes-vous sûr de vouloir abandonner la partie ?",
+                "Confirmation d'abandon",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
+        );
+
+        if (reponse == JOptionPane.YES_OPTION) {
+            JOptionPane.showMessageDialog(this, "Partie terminée par abandon");
+            this.dispose();
         }
     }
 }

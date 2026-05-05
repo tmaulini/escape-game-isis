@@ -18,7 +18,7 @@ import model.Scenario;
  */
 public class ScenarioLoader {
     
-    public static Scenario lireJson(String fullPath) {
+    public static Scenario lireJson(String fullPath) throws Exception {
         Scenario scenario = null;
         Gson gson = new GsonBuilder().create();
         try (var reader = new FileReader(fullPath)) {

@@ -5,8 +5,12 @@
 package ui;
 
 import engine.GameManager;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.GridLayout;
 import java.io.File;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
@@ -34,18 +38,28 @@ public class MainFrame extends JFrame {
         super("Escape Game");
         manager = new GameManager();
         this.setSize(500, 400);
+        this.setResizable(false); // NE PEUT PAS METTRE LA FENETRE EN PLEIN ECRAN
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        this.setLayout(new GridLayout(4, 1));
         this.setup();
         this.setVisible(true);
     }
 
     private void setup() {
+        this.setLayout(new GridLayout(4, 1));
+
+        // -- TITRE --
+        JLabel titre = new JLabel("ESCAPE GAME", SwingConstants.CENTER);
+        titre.setFont(new Font("Courier New", Font.BOLD, 28));
+        this.add(titre);
+
         // -- PSEUDO PANEL --
         JPanel pseudoPanel = new JPanel();
+        pseudoPanel.setLayout(new FlowLayout(FlowLayout.CENTER));
+        pseudoPanel.setBorder(BorderFactory.createTitledBorder("Informations de jeu"));
 
         //CONTENU DU pseudoPanel
         pseudoLabel = new JLabel("Pseudo: ");
+        pseudoLabel.setFont(new Font("Courier New", Font.PLAIN, 14));
         pseudoField = new JTextField(15);
 
         //AJOUTS
@@ -54,16 +68,24 @@ public class MainFrame extends JFrame {
         this.add(pseudoPanel);
 
         // -- SLECCTION SCENARIO --
+        JPanel loadPanel = new JPanel(new GridLayout(2, 1));
         loadBtn = new JButton("Charger un scenario (.zip)");
+        loadBtn.setFont(new Font("Courier New", Font.BOLD, 12));
         loadBtn.addActionListener(e -> selectScenario()); // Bouton cliqué => lance méthode selectScenario()
 
         selectScenariosLabel = new JLabel("Aucun scenario sélectionné", SwingConstants.CENTER);
+        selectScenariosLabel.setFont(new Font("Courier New", Font.ITALIC, 11));
 
-        this.add(loadBtn);
-        this.add(selectScenariosLabel);
+        loadPanel.add(loadBtn);
+        loadPanel.add(selectScenariosLabel);
+
+        this.add(loadPanel);
 
         // -- BOUTON DEMARRER --
         startBtn = new JButton("Démarrer la game");
+        startBtn.setFont(new Font("Courier New", Font.BOLD, 16));
+        startBtn.setBackground(new Color(46, 204, 113));
+        startBtn.setForeground(Color.WHITE);
         startBtn.addActionListener(e -> startGame());
 
         this.add(startBtn);
@@ -76,7 +98,6 @@ public class MainFrame extends JFrame {
             currentScenarioDir = chooser.getSelectedFile();
             selectScenariosLabel.setText("Scénario chargé: " + currentScenarioDir.getName());
         }
-
     }
 
     private void startGame() {
@@ -98,12 +119,19 @@ public class MainFrame extends JFrame {
 
         System.out.println("Lancement du jeu par " + pseudo);
 
-        manager.setPseudo(pseudo);
-        manager.chargerScenario(currentScenarioDir);
+        try { // on essaye de charger le scénario
+            manager.setPseudo(pseudo);
+            manager.chargerScenario(currentScenarioDir); 
 
-        if (manager.getScenarioActuel() != null) {
             GamePanel gameWindow = new GamePanel(manager);
             gameWindow.setVisible(true);
+            this.dispose();
+
+        } catch (Exception e) {               // Si pas de scenario charger -> popup erreur
+            JOptionPane.showMessageDialog(this,
+                    "Erreur de chargement : " + e.getMessage(),
+                    "Erreur",
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 }
