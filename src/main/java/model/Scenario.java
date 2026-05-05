@@ -4,10 +4,21 @@
  */
 package model;
 
+import java.io.Serializable;
+import java.util.Map;
+
 /**
  *
  * @author Thomas Maulini
  */
-public class Scenario {
+public class Scenario implements Serializable{
+    private static final long serialVersionUID=1L;
     
+    public String title;
+    public String start;
+    public Map<String, Puzzle> puzzles;
+
+    public Scenario() {
+    }
 }
+

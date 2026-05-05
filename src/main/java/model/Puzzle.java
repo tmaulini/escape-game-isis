@@ -4,10 +4,19 @@
  */
 package model;
 
+import java.util.List;
+import java.util.Map;
+
 /**
  *
- * @author Meriem Selmi
+ * @author Thomas Maulini
  */
 public class Puzzle {
+    private static final long serialVersionUID = 1L;
     
+    public String type;
+    public String prompt;
+    public String image;
+    public List<String> choices;
+    public Map<String, String> routes;
 }

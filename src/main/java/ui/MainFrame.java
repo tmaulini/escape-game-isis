@@ -4,6 +4,7 @@
  */
 package ui;
 
+import engine.GameManager;
 import java.awt.GridLayout;
 import java.io.File;
 import javax.swing.JButton;
@@ -21,6 +22,7 @@ import javax.swing.SwingConstants;
  */
 public class MainFrame extends JFrame{
     
+    private GameManager manager;
     private JLabel pseudoLabel;
     private JLabel selectScenariosLabel;
     private JTextField pseudoField;
@@ -29,6 +31,7 @@ public class MainFrame extends JFrame{
     private File currentScenarioDir;
     
     public MainFrame(){
+        manager=new GameManager();
         super("Escape Game");
         this.setSize(500, 400);
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -71,7 +74,7 @@ public class MainFrame extends JFrame{
         chooser.setFileSelectionMode(JFileChooser.FILES_AND_DIRECTORIES);
         if (chooser.showOpenDialog(this) == JFileChooser.APPROVE_OPTION){
             currentScenarioDir = chooser.getSelectedFile();
-            selectScenariosLabel.setText("Scénario:" + currentScenarioDir.getName());
+            selectScenariosLabel.setText("Scénario chargé: " + currentScenarioDir.getName());
         }
         
     }
@@ -94,6 +97,13 @@ public class MainFrame extends JFrame{
         }
         
         System.out.println("Lancement du jeu par " + pseudo);
-    }
-    
+        
+        manager.setPseudo(pseudo);
+        manager.chargerScenario(currentScenarioDir);
+        
+        if (manager.getScenarioActuel() != null) {
+            GamePanel gameWindow = new GamePanel(manager);
+            gameWindow.setVisible(true);
+        }
+    } 
 }
