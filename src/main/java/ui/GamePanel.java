@@ -31,7 +31,7 @@ public class GamePanel extends JFrame {
     private String idActuel;
 
     public GamePanel(GameManager manager) {
-        super("Scénario : " + manager.getScenarioActuel().title);
+        super("Scénario : " + manager.getScenarioActuel().title + " - Joueur : " + manager.getPseudo());
         this.manager = manager;
         this.setSize(900, 700);
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -47,7 +47,7 @@ public class GamePanel extends JFrame {
         topPanel.setLayout(new BorderLayout());
         topPanel.setOpaque(false);
 
-        JLabel labelTitre = new JLabel("  " + manager.getScenarioActuel().title);
+        JLabel labelTitre = new JLabel(" Escape Game : " + manager.getScenarioActuel().title);
         labelTitre.setFont(new Font("Courier New", Font.BOLD, 14));
         labelTitre.setForeground(Color.WHITE);
 
@@ -118,7 +118,7 @@ public class GamePanel extends JFrame {
         Puzzle p = manager.getScenarioActuel().puzzles.get(idActuel);
 
         String cle = reponse;
-        if (p.type.equals("text")) {
+        if (p != null && p.type.equals("text")) {
             cle = reponse.toLowerCase();
         }
 
@@ -127,10 +127,11 @@ public class GamePanel extends JFrame {
             destination = p.routes.get("*");
         }
 
-        if (destination != null) {
+        if (destination != null && !destination.isEmpty()) {
             allerA(destination);
         } else {
-            System.out.println("Pas de destination valide!");
+            System.out.println("Erreur : La destination pour '" + cle + "' est vide ou introuvable !");
+            JOptionPane.showMessageDialog(this, "Ce chemin ne mène nulle part (ID manquant dans le JSON).");
         }
     }
 

@@ -130,7 +130,7 @@ public class MainFrame extends JFrame {
         } catch (Exception e) {               // Si pas de scenario charger -> popup erreur
             JOptionPane.showMessageDialog(this,
                     "Erreur de chargement : " + e.getMessage(),
-                    "Erreur",
+                    "Echec chargmement",
                     JOptionPane.ERROR_MESSAGE);
         }
     }

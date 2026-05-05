@@ -14,10 +14,15 @@ public class GameManager {
     private File dossierScenario;
 
     public void chargerScenario(File dossier) throws Exception {
+        // Vérification si dossier valide
+        if (!dossier.exists() || !dossier.isDirectory()) {
+            throw new Exception("Le chemin sélectionné n'est pas un dossier valide.");
+        }
+        
         // Vérification fichier manifest.json
         File manifest = new File(dossier, "manifest.json");
         if (!manifest.exists()) {
-            throw new Exception("Erreur : Fichier 'manifest.json' manquant dans " + dossier.getName());
+            throw new Exception("Fichier 'manifest.json' manquant dans : " + dossier.getName());
         }
 
         this.dossierScenario = dossier;
