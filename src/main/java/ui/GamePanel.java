@@ -5,9 +5,9 @@
 package ui;
 
 import engine.GameManager;
+import excepts.PuzzleIntrouvableException;
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.FlowLayout;
 import java.awt.Font;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
@@ -81,7 +81,7 @@ public class GamePanel extends JFrame {
         if (id.equals("end_loose")) {
             JOptionPane.showMessageDialog(this,
                     "Perdu ! L'hôpital abandonné vous a eu! ",
-                    "PERDUUUUU",
+                    "PERDUUUUU " + manager.getPseudo(),
                     JOptionPane.INFORMATION_MESSAGE);
             this.dispose();
         }
@@ -93,24 +93,30 @@ public class GamePanel extends JFrame {
                     JOptionPane.INFORMATION_MESSAGE);
             this.dispose();
         }
+        
+        try {
+            Puzzle p = manager.getScenarioActuel().puzzles.get(id);
 
-        this.idActuel = id;
-        Puzzle p = manager.getScenarioActuel().puzzles.get(id);
+            if (p == null) { // bug à corriger : eviter pour "end_loose" et "end_win"
+                throw new PuzzleIntrouvableException("L'énigme '" + id + "' est introuvable dans le scénario.");
+            }
 
-        // Générer par IA (afficher une image sur la fenêtre)
-        if (p != null) {
+            this.idActuel = id;
+
+            // vérif image (Généré par IA)
             java.io.File imgFile = new java.io.File(manager.getDossierScenario(), p.image);
             if (imgFile.exists()) {
                 imageLabel.setIcon(new ImageIcon(new ImageIcon(imgFile.getAbsolutePath())
-                        .getImage().getScaledInstance(850, 700, Image.SCALE_SMOOTH)));
-            } else { // Si pas d'image trouvé pour l'énigme
-                System.out.println("Manque Image"); // Affichage console
-
-                imageLabel.setIcon(null); // Enlève la précédente image
-                imageLabel.setText("Image non trouvée : " + p.image); // Remplace l'image par du texte "Image non trouvée" avec la localisation de l'image
+                    .getImage().getScaledInstance(850, 700, Image.SCALE_SMOOTH)));
+            } else {
+                imageLabel.setText("Image manquante : " + p.image);
+                imageLabel.setBackground(Color.WHITE);
                 imageLabel.setForeground(Color.RED);
             }
             interaction.actualiser(p);
+        } catch (PuzzleIntrouvableException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Erreur de Navigation", JOptionPane.ERROR_MESSAGE);
+            this.dispose();
         }
     }
 

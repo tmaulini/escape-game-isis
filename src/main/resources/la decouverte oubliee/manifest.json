@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "id": "labo_abandonne_delta",
+  "title": "La Découverte Oubliée",
+  "author": "Équipe Alpha",
+  "start": "E0",
+  "puzzles": {
+    "E0": {
+      "type": "boolean",
+      "prompt": "Le complexe Delta se dresse devant vous, plongé dans un silence de mort. Le Dr. Varkos s'est volatilisé. Acceptez-vous de franchir le seuil au péril de votre vie ?",
+      "image": "images/Exterieur.png",
+      "routes": {
+        "true": "E1",
+        "false": "end_lose"
+      }
+    },
+    "E1": {
+      "type": "qcm",
+      "prompt": "Vous êtes devant l'entrée du complexe Delta. Deux accès s'offrent à vous.",
+      "image": "images/Portes.png",
+      "choices": [
+        "Prendre la porte A",
+        "Prendre la porte B"
+      ],
+      "routes": {
+        "Prendre la porte A": "E2",
+        "Prendre la porte B": "E3"
+      }
+    },
+    "E2": {
+      "type": "text",
+      "prompt": "Énigme du laboratoire :\n\n1. Quel mot est l'intrus : physique, biologie, laboratoire, recherche ? Comptez ses lettres.\n2. Calculez 5*4-4.\n\nCode à 3 chiffres :",
+      "image": "images/code.png",
+      "routes": {
+        "816": "E_Labo",
+        "*": "E_mauvais_code_porte"
+      }
+    },
+    "E_mauvais_code_porte": {
+      "type": "qcm",
+      "prompt": "Le code n'a pas ouvert la porte.\nVoulez-vous réessayer ou revenir devant les 2 portes ?",
+      "image": "images/code_porte_faux.png",
+      "choices": [
+        "Réessayer",
+        "Revenir en arrière"
+      ],
+      "routes": {
+        "Réessayer": "E2",
+        "Revenir en arrière": "E1"
+      }
+    },
+    "E3": {
+      "type": "text",
+      "prompt": "Résolvez l'équation pour ouvrir cette porte :",
+      "image": "images/equations.png",
+      "routes": {
+        "22": "E_RETOUR",
+        "*": "end_lose"
+      }
+    },
+    "E_RETOUR": {
+      "type": "boolean",
+      "prompt": "Vous continuez à explorer... Mais vous êtes ressorti ! Voulez-vous retourner vous infiltrer ?",
+      "image": "images/Exterieur.png",
+      "routes": {
+        "true": "E1",
+        "false": "end_lose"
+      }
+    },
+    "E_Labo": {
+      "type": "boolean",
+      "prompt": "Vous vous êtes infiltré. Vous voyez des boutons devant vous.\nVoulez-vous vous approcher ?",
+      "image": "images/Laboratoire.png",
+      "routes": {
+        "true": "E4",
+        "false": "E_RETOUR"
+      }
+    },
+    "E_Labo_alarme": {
+      "type": "boolean",
+      "prompt": "Vous avez réussi à désactiver l'alarme ! Cependant, elle semble avoir fait sauter le courant et vous allez devoir recommencer votre recherche...\nVous voyez les boutons devant vous.\nVoulez-vous vous approcher de nouveau ?",
+      "image": "images/Laboratoire.png",
+      "routes": {
+        "true": "E4",
+        "false": "E_RETOUR"
+      }
+    },
+    "E4": {
+      "type": "qcm",
+      "prompt": "Boutons : Quelle est la molécule d'eau ?",
+      "image": "images/molecule.png",
+      "choices": [
+        "H2O",
+        "CH4",
+        "CO2",
+        "SO2"
+      ],
+      "routes": {
+        "H2O": "VERIF_E4",
+        "CH4": "E_alarme",
+        "CO2": "E_alarme",
+        "SO2": "E_alarme"
+      }
+    },
+    "E_alarme": {
+      "type": "boolean",
+      "prompt": "Une alarme retentit dans tout le laboratoire !\nVoulez-vous tenter de la désactiver ?",
+      "image": "images/alarme.png",
+      "routes": {
+        "true": "E_Labo_alarme",
+        "false": "end_lose"
+      }
+    },
+    "VERIF_E4": {
+      "type": "qcm",
+      "prompt": "Validation...\n\nUne jauge indique :\n'Humidité :  46%'\nCette information pourra peut-être être utile plus tard...",
+      "image": "images/Laboratoire.png",
+      "choices": [
+        "OK"
+      ],
+      "routes": {
+        "OK": "E5"
+      }
+    },
+    "E5": {
+      "type": "qcm",
+      "prompt": "Tableau : Quel est le prochain chiffre de cette suite  ?",
+      "image": "images/chiffre.png",
+      "choices": [
+        "10",
+        "11",
+        "13",
+        "16"
+      ],
+      "routes": {
+        "13": "VERIF_E5",
+        "10": "FAIL_E5",
+        "11": "FAIL_E5",
+        "16": "FAIL_E5"
+      }
+    },
+    "FAIL_E5": {
+      "type": "boolean",
+      "prompt": "Vous écrivez votre réponse sur la feuille, mais vous ne découvrez rien.\nVoulez-vous refléchir de nouveau à l'énigme ?",
+      "image": "images/Laboratoire.png",
+      "routes": {
+        "true": "E5",
+        "false": "end_lose"
+      }
+    },
+    "VERIF_E5": {
+      "type": "qcm",
+      "prompt": "En écrivant votre réponse sur la feuille, l'affiche tombe!\nDerrière, accroché au tableau, un post-it indique : \n'Pression : 13 hPa'\nCette information pourra peut-être être utile plus tard...",
+      "image": "images/Laboratoire.png",
+      "choices": [
+        "OK"
+      ],
+      "routes": {
+        "OK": "E6"
+      }
+    },
+    "E6": {
+      "type": "qcm",
+      "prompt": "Sur la bibliothèque, le livre 13 contient un marque-page. \nDessus, il y a plusieurs noms de physiciens célèbres.\nLequel de ces physiciens est célèbre pour son expérience du chat ?",
+      "image": "images/marquepage.png",
+      "choices": [
+        "Newton",
+        "Einstein",
+        "Feynman",
+        "Schrödinger"
+      ],
+      "routes": {
+        "Schrödinger": "E7",
+        "Newton": "end_lose",
+        "Einstein": "end_lose",
+        "Feynman": "end_lose"
+      }
+    },
+    "E7": {
+      "type": "boolean",
+      "prompt": "En donnant le bon résultat à l’énigme précédente, une sorte de fiole s’illumine qui vous intrigue, vous décidez donc d’aller voir ce qu’il se passe. Vous ne vous doutez pas de ce qu’il y a devant vous. Souhaitez-vous continuer malgré les risques que vous encourez ? ",
+      "image": "images/Fiole.png",
+      "routes": {
+        "true": "E8",
+        "false": "end_lose"
+      }
+    },
+    "E8": {
+      "type": "qcm",
+      "prompt": "Identifiez le symbole Risque Biologique.",
+      "image": "images/risque.png",
+      "choices": [
+        "logo vert",
+        "logo noir",
+        "logo rouge",
+        "logo blanc"
+      ],
+      "routes": {
+        "logo noir": "E_portailEteint",
+        "logo vert": "E_alarme",
+        "logo rouge": "E_alarme",
+        "logo blanc": "E_alarme"
+      }
+    },
+    "E_portailEteint": {
+      "type": "boolean",
+      "prompt": "Le mur s'ouvre face à vous de manière inexpliquée et vous vous retrouvez face a une sorte de portail éteint, voulez vous accedez au terminal de sécurité ?",
+      "image": "images/PortailEteint.png",
+      "routes": {
+        "true": "E_nom",
+        "false": "end_lose"
+      }
+    },
+    "E_nom": {
+      "type": "text",
+      "prompt": "Mon premier est la première lettre de l’unité de temps utilisée en physique \n\nMon deuxième est la première lettre de la 7e planète du système solaire \n\nMon troisième est la première lettre physicien qui a fondé plusieurs lois en son nom et qui à un rapport avec les pommes \n\nMon quatrième est la première lettre du phénomène lorsque la lune passe devant le soleil \n\nMon cinquième est l’unité de mesure de la tension électrique \n\nMon tout est le nom d’une dimension inconnue. \n\n(écrire le résultat en majuscule)",
+      "image": "images/Nom.png",
+      "routes": {
+        "SUNEV": "E9",
+        "*": "end_lose"
+      }
+    },
+    "E9": {
+      "type": "text",
+      "prompt": "Entrez les paramètres d'Humidité et de Pression : (écrire de la forme Humidité-Pression)",
+      "image": "images/Terminal.png",
+      "routes": {
+        "46-13": "E_portail",
+        "*": "end_lose"
+      }
+    },
+    "E_portail": {
+      "type": "boolean",
+      "prompt": "Le portail s'ouvre dans un bruit sourd ! Traverser ?",
+      "image": "images/Portail.png",
+      "routes": {
+        "true": "E_dimension",
+        "false": "end_lose"
+      }
+    },
+    "E_dimension": {
+      "type": "qcm",
+      "image": "images/Dimension.png",
+      "prompt": "Professeur : Comment êtes-vous ici ? Cela fait 50 ans que j'ai disparu ? Le temps s'écoule différemment ici...",
+      "choices":  [
+        "Suivant"
+      ],
+      "routes": {
+        "Suivant": "DimensionPortail"
+      }
+    },
+    "DimensionPortail": {
+      "type": "qcm",
+      "image": "images/DimensionPortail.png",
+      "prompt": "Le portail s'éteint brutalement ! Énergie épuisée. Sommes-nous coincés ?",
+      "choices": [
+        "Chercher de l'énergie",
+        "Paniquer"
+      ],
+      "routes": {
+        "Chercher de l'énergie": "DimensionPortailEteint",
+        "Paniquer": "DimensionPortailEteint"
+      }
+    },
+    "DimensionPortailEteint": {
+      "type": "qcm",
+      "image": "images/DimensionPortailEteint.png",
+      "prompt": "Que faire Maintenant...",
+      "choices": [
+        "Accéder à la fin..."
+      ],
+      "routes": {
+        "Accéder à la fin...": "end_win"
+      }
+    }
+  }
+}

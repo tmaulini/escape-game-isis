@@ -5,6 +5,8 @@
 package ui;
 
 import engine.GameManager;
+import excepts.PseudoInvalideException;
+import excepts.ScenarioInvalideException;
 import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -101,37 +103,29 @@ public class MainFrame extends JFrame {
     }
 
     private void startGame() {
-        String pseudo = pseudoField.getText();
-        if (pseudo.isEmpty()) {                          // Si pas de pseudo -> popup erreur
-            JOptionPane.showMessageDialog(this,
-                    "Veuillez saisir un pseudo",
-                    "Erreur",
-                    JOptionPane.ERROR_MESSAGE);
-            return;
-        }
-        if (currentScenarioDir == null) {               // Si pas de scenario charger -> popup erreur
-            JOptionPane.showMessageDialog(this,
-                    "Veuillez choisir un scenario",
-                    "Erreur",
-                    JOptionPane.ERROR_MESSAGE);
-            return;
-        }
+        try {
+            String pseudo = pseudoField.getText();
 
-        System.out.println("Lancement du jeu par " + pseudo);
+            // verif pseudo
+            if (pseudo.isEmpty()) {
+                throw new PseudoInvalideException("Le pseudo ne peut pas être vide.");
+            }
 
-        try { // on essaye de charger le scénario
+            // vérif dossier
+            if (currentScenarioDir == null) {
+                throw new ScenarioInvalideException("Aucun dossier de scénario sélectionné.");
+            }
+
             manager.setPseudo(pseudo);
-            manager.chargerScenario(currentScenarioDir); 
+            manager.chargerScenario(currentScenarioDir);
 
-            GamePanel gameWindow = new GamePanel(manager);
-            gameWindow.setVisible(true);
+            new GamePanel(manager).setVisible(true);
             this.dispose();
 
-        } catch (Exception e) {               // Si pas de scenario charger -> popup erreur
-            JOptionPane.showMessageDialog(this,
-                    "Erreur de chargement : " + e.getMessage(),
-                    "Echec chargmement",
-                    JOptionPane.ERROR_MESSAGE);
+        } catch (PseudoInvalideException | ScenarioInvalideException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage(), "Erreur de lancement", JOptionPane.ERROR_MESSAGE);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Erreur : " + e.getMessage());
         }
     }
 }
