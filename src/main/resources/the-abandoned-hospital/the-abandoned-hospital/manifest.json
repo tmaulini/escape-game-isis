@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "hospital_v1",
+  "title": "The abandoned hospital'",
+  "author": " Danlta",
+  "start": "p1",
+  "puzzles": {
+    "p1" : {
+      "type": "text",
+      "prompt": "Trouvez le code à 3 chiffres",
+      "image": "images.enigme1.png",
+      "routes": {
+        "137": "p2",
+        "*": "p3"
+      }
+    },
+    "p2" : {
+      "type": "qcm",
+      "prompt": "Trois objets luisent sous le néon blafard sur ce chariot métallique. Lequel décides-tu de saisir pour tenter de t'échapper, au risque de réveiller ce qui rôde ici ?",
+      "image": "images.enigme2.jpg",
+      "choices": ["Stéthoscope","Seringue","Scalpel"],
+      "routes": {
+        "Stéthoscope" : "p4",
+        "Seringue": "p5",
+        "Scalpel": "p6"
+      }
+    },
+    "p3" : {
+      "type": "boolean",
+      "prompt": "La sécurité corrompu arrive pour vous aider à désactiver l’alarme, voulez-vous la désactiver ?",
+      "image": "images.enigme3.jpg",
+      "routes": {
+        "false": "end_game",
+        "true": "p4"
+      }
+    },
+    "p4" : {
+      "type": "text",
+      "prompt": "",
+      "image": "images.enigme4.jpg",
+      "routes": {
+        "gants": "win_game",
+        "*": "end_game"
+      }
+    },
+    "p5" : {
+      "type": "text",
+      "prompt": "De quel couleur était la seringue présente dans la chambre ?",
+      "image": "images.enigme5.jpg",
+      "routes": {
+        "Vert": "p4",
+        "Bleu": "end_game",
+        "Rouge": "end_game"
+      }
+    },
+    "p6" : {
+      "type": "text",
+      "prompt": "",
+      "image": "images.enigme6.jpg",
+      "routes": {
+        "true": "p4",
+        "false": ""
+      }
+    }
+  }
+}
