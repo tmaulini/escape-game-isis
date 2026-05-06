@@ -126,7 +126,7 @@ public class GamePanel extends JFrame {
             interaction.actualiser(p);
         } catch (PuzzleIntrouvableException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Erreur de Navigation", JOptionPane.ERROR_MESSAGE);
-            this.erreurFatale = true; // ← AJOUT : on lève le flag
+            this.erreurFatale = true;
             this.dispose();
         }
     }
