@@ -80,9 +80,6 @@ public class GamePanel extends JFrame {
         this.add(interaction, BorderLayout.SOUTH);
 
         allerA(manager.getScenarioActuel().start);
-        if (!erreurFatale) {
-            this.setLocationRelativeTo(null);
-        }
     }
 
     public void allerA(String id) {
