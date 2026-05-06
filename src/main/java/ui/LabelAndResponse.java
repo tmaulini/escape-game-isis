@@ -17,6 +17,8 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import model.Puzzle;
 
+import javax.swing.JPanel;
+
 /**
  *
  * @author Thomas Maulini

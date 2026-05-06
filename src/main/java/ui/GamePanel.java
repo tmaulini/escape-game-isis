@@ -4,6 +4,7 @@
  */
 package ui;
 
+import com.sun.source.tree.BreakTree;
 import engine.GameManager;
 import excepts.PuzzleIntrouvableException;
 import java.awt.BorderLayout;
@@ -78,26 +79,28 @@ public class GamePanel extends JFrame {
     }
 
     public void allerA(String id) {
-        if (id.equals("end_loose")) {
+        if (id.equals("end_lose")) {
             JOptionPane.showMessageDialog(this,
-                    "Perdu ! L'hôpital abandonné vous a eu! ",
+                    "Vous avez perdu la game!" ,
                     "PERDUUUUU " + manager.getPseudo(),
                     JOptionPane.INFORMATION_MESSAGE);
             this.dispose();
+            return;
         }
 
         if (id.equals("end_win")) {
             JOptionPane.showMessageDialog(this,
-                    "Vous avez vaincu l'hôpital abandonné!!!!",
+                    "Vous avez réussi à vous échapper!",
                     "BRAVOOOOO " + manager.getPseudo(),
                     JOptionPane.INFORMATION_MESSAGE);
             this.dispose();
+            return;
         }
         
         try {
             Puzzle p = manager.getScenarioActuel().puzzles.get(id);
 
-            if (p == null) { // bug à corriger : eviter pour "end_loose" et "end_win"
+            if (p == null) { // lève une exception si trouve pas l'énigme
                 throw new PuzzleIntrouvableException("L'énigme '" + id + "' est introuvable dans le scénario.");
             }
 

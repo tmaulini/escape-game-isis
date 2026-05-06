@@ -30,7 +30,7 @@
       "prompt": "La sécurité corrompu arrive pour vous aider à désactiver l’alarme, voulez-vous la désactiver ?",
       "image": "images/enigme3.png",
       "routes": {
-        "false": "end_loose",
+        "false": "end_lose",
         "true": "p4"
       }
     },
@@ -40,7 +40,7 @@
       "image": "images/enigme4.png",
       "routes": {
         "gants": "end_win",    
-        "*": "end_loose"
+        "*": "end_lose"
       }
     },
     "p5" : {
@@ -50,8 +50,8 @@
       "choices": ["Verte","Bleue","Rouge"],
       "routes": {
         "Verte": "p4",
-        "Bleue": "end_loose",
-        "Rouge": "end_loose"
+        "Bleue": "end_lose",
+        "Rouge": "end_lose"
       }
     },
     "p6" : {
