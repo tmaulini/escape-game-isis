@@ -56,11 +56,11 @@
     },
     "p6" : {
       "type": "text",
-      "prompt": "",
+      "prompt": "Dans cet hôpital abandonné, le scalpel rouillé sur la table n'a plus servi depuis des années... Quel acte chirurgical nécessite cet instrument ?",
       "image": "images/enigme6.png",
       "routes": {
-        "true": "p4",
-        "false": ""
+        "opération": "p4",    
+        "*": "end_lose"
       }
     }
   }
