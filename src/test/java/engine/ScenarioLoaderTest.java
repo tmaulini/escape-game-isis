@@ -22,7 +22,7 @@ public class ScenarioLoaderTest {
     }
     
     @Test
-    public void testLireJsonFichierInexistant() {
+    public void testLireJsonFichierInexistant() throws Exception {
         Scenario s = ScenarioLoader.lireJson("fichier_inexistant.json");
         assertNull(s);
     }

@@ -23,19 +23,6 @@ public class GameManagerTest {
     }
 
     /**
-     * Test of setPseudo method, of class GameManager.
-     */
-    @Test
-    public void testSetPseudo() {
-        System.out.println("setPseudo");
-        String pseudo = "";
-        GameManager instance = new GameManager();
-        instance.setPseudo(pseudo);
-        // TODO review the generated test code and remove the default call to fail.
-        fail("The test case is a prototype.");
-    }
-
-    /**
      * Test of getPseudo method, of class GameManager.
      */
     @Test
