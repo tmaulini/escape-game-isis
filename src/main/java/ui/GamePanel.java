@@ -129,10 +129,10 @@ public class GamePanel extends JFrame {
     }
 
     public void verifReponse(String reponse) {
-        Puzzle p = manager.getScenarioActuel().puzzles.get(idActuel);
+        Puzzle p = manager.getScenarioActuel().puzzles.get(idActuel); //récupère 
 
         String cle = reponse;
-        if (p != null && p.type.equals("text")) {
+        if (p != null && p.type.equals("text")) { // mettre tout en minusvule pour les réponses types text
             cle = reponse.toLowerCase();
         }
 

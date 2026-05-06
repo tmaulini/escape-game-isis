@@ -37,7 +37,7 @@ public class LabelAndResponse extends JPanel {
     private void setup() {
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         
-        labelPrompt = new JTextArea();
+        labelPrompt = new JTextArea(); // JTextArea et non JLabel sinon on peut pas revenir à la ligne si le prompt est trop long
         labelPrompt.setFont(new Font("Courier New", Font.BOLD, 16));
         labelPrompt.setForeground(Color.WHITE);
         labelPrompt.setOpaque(false);           // fond transparent comme un label
