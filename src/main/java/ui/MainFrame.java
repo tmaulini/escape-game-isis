@@ -119,7 +119,10 @@ public class MainFrame extends JFrame {
             manager.setPseudo(pseudo);
             manager.chargerScenario(currentScenarioDir);
 
-            new GamePanel(manager).setVisible(true);
+            GamePanel panel = new GamePanel(manager);
+            if (!panel.hasErreurFatale()) {
+                panel.setVisible(true);
+            }
             this.dispose();
 
         } catch (PseudoInvalideException | ScenarioInvalideException e) {

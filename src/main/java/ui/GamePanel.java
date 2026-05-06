@@ -30,6 +30,7 @@ public class GamePanel extends JFrame {
     private LabelAndResponse interaction;
     private GameManager manager;
     private String idActuel;
+    private boolean erreurFatale=false;
 
     public GamePanel(GameManager manager) {
         super("Scénario : " + manager.getScenarioActuel().title + " - Joueur : " + manager.getPseudo());
@@ -38,6 +39,10 @@ public class GamePanel extends JFrame {
         this.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         this.getContentPane().setBackground(new Color(25, 25, 25));
         this.setup();
+    }
+    
+    public boolean hasErreurFatale() {
+        return erreurFatale;
     }
 
     private void setup() {
@@ -75,7 +80,9 @@ public class GamePanel extends JFrame {
         this.add(interaction, BorderLayout.SOUTH);
 
         allerA(manager.getScenarioActuel().start);
-        this.setLocationRelativeTo(null);
+        if (!erreurFatale) {
+            this.setLocationRelativeTo(null);
+        }
     }
 
     public void allerA(String id) {
@@ -119,6 +126,7 @@ public class GamePanel extends JFrame {
             interaction.actualiser(p);
         } catch (PuzzleIntrouvableException e) {
             JOptionPane.showMessageDialog(this, e.getMessage(), "Erreur de Navigation", JOptionPane.ERROR_MESSAGE);
+            this.erreurFatale = true; // ← AJOUT : on lève le flag
             this.dispose();
         }
     }
